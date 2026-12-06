@@ -6,6 +6,12 @@ import com.google.gson.JsonArray;
 import com.google.gson.JsonObject;
 import com.google.gson.stream.JsonReader;
 import com.google.gson.stream.JsonWriter;
+import net.luckperms.api.node.Node;
+import net.luckperms.api.node.types.PermissionNode;
+import net.okocraft.timedperms.Main;
+import net.okocraft.timedperms.luckpermsinternal.NodeJsonSerializer;
+import org.bukkit.plugin.java.JavaPlugin;
+
 import java.io.IOException;
 import java.io.InputStreamReader;
 import java.io.OutputStreamWriter;
@@ -15,14 +21,9 @@ import java.nio.file.Path;
 import java.util.Map;
 import java.util.UUID;
 import java.util.concurrent.ConcurrentHashMap;
-import net.luckperms.api.node.Node;
-import net.luckperms.api.node.types.PermissionNode;
-import net.okocraft.timedperms.Main;
-import net.okocraft.timedperms.luckpermsinternal.NodeJsonSerializer;
-import org.bukkit.plugin.java.JavaPlugin;
 
 final class LocalPlayerDataSerializer {
-    
+
     private static final Gson GSON = new GsonBuilder().disableHtmlEscaping().setPrettyPrinting().create();
 
     private LocalPlayerDataSerializer() {

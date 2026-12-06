@@ -1,6 +1,5 @@
 package net.okocraft.timedperms.config;
 
-import java.util.Locale;
 import net.okocraft.timedperms.event.TimedPermissionAddEvent;
 import net.okocraft.timedperms.event.TimedPermissionCountEvent;
 import net.okocraft.timedperms.event.TimedPermissionEvent;
@@ -9,6 +8,8 @@ import net.okocraft.timedperms.event.TimedPermissionRegisteredEvent;
 import net.okocraft.timedperms.event.TimedPermissionRemoveEvent;
 import net.okocraft.timedperms.event.TimedPermissionSetEvent;
 import net.okocraft.timedperms.event.TimedPermissionUnregisteredEvent;
+
+import java.util.Locale;
 
 public enum TriggerType {
     REGISTER(TimedPermissionRegisteredEvent.class),

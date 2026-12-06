@@ -1,13 +1,14 @@
 package net.okocraft.timedperms.config;
 
-import java.util.List;
-import java.util.regex.Pattern;
 import net.okocraft.timedperms.Main;
 import net.okocraft.timedperms.placeholderapi.PlaceholderHook;
 import org.bukkit.OfflinePlayer;
 import org.spongepowered.configurate.objectmapping.ConfigSerializable;
 import org.spongepowered.configurate.objectmapping.meta.PostProcess;
 import org.spongepowered.configurate.serialize.SerializationException;
+
+import java.util.List;
+import java.util.regex.Pattern;
 
 @ConfigSerializable
 public final class PlaceholderRequirement {

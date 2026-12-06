@@ -1,14 +1,5 @@
 package net.okocraft.timedperms.model;
 
-import java.io.Closeable;
-import java.util.Collections;
-import java.util.Map;
-import java.util.Set;
-import java.util.UUID;
-import java.util.concurrent.ConcurrentHashMap;
-import java.util.concurrent.ExecutionException;
-import java.util.function.BiFunction;
-import java.util.function.IntBinaryOperator;
 import net.luckperms.api.LuckPermsProvider;
 import net.luckperms.api.model.data.NodeMap;
 import net.luckperms.api.model.user.User;
@@ -26,6 +17,16 @@ import net.okocraft.timedperms.event.TimedPermissionSetEvent;
 import net.okocraft.timedperms.event.TimedPermissionUnregisteredEvent;
 import org.bukkit.Bukkit;
 import org.jetbrains.annotations.ApiStatus;
+
+import java.io.Closeable;
+import java.util.Collections;
+import java.util.Map;
+import java.util.Set;
+import java.util.UUID;
+import java.util.concurrent.ConcurrentHashMap;
+import java.util.concurrent.ExecutionException;
+import java.util.function.BiFunction;
+import java.util.function.IntBinaryOperator;
 
 public class LocalPlayer implements Closeable {
 

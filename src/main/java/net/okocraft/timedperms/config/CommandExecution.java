@@ -1,9 +1,5 @@
 package net.okocraft.timedperms.config;
 
-import java.util.List;
-import java.util.Map;
-import java.util.concurrent.TimeUnit;
-import java.util.stream.Collectors;
 import net.luckperms.api.node.types.PermissionNode;
 import net.okocraft.timedperms.Main;
 import net.okocraft.timedperms.event.TimedPermissionCountEvent;
@@ -17,6 +13,11 @@ import org.spongepowered.configurate.objectmapping.ConfigSerializable;
 import org.spongepowered.configurate.objectmapping.meta.Matches;
 import org.spongepowered.configurate.objectmapping.meta.PostProcess;
 import org.spongepowered.configurate.objectmapping.meta.Required;
+
+import java.util.List;
+import java.util.Map;
+import java.util.concurrent.TimeUnit;
+import java.util.stream.Collectors;
 
 @ConfigSerializable
 public final class CommandExecution {
