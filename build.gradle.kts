@@ -1,36 +1,29 @@
 plugins {
     `java-library`
     `maven-publish`
-    alias(libs.plugins.jcommon)
-    alias(libs.plugins.bundler)
+    alias(libs.plugins.paperPlugin)
 }
 
 group = "net.okocraft"
 version = "1.0.0"
 
-jcommon {
-    javaVersion = JavaVersion.VERSION_25
-
-    setupPaperRepository()
-
-    commonRepositories {
-        maven("https://repo.extendedclip.com/releases/")
-        maven("https://oss.sonatype.org/content/repositories/snapshots")
-    }
-
-    commonDependencies {
-        compileOnly(libs.paper.api)
-        compileOnly(libs.placeholderapi)
-        compileOnly(libs.luckperms.api)
-
-        compileOnly(libs.configurate.yaml)
-        implementation(libs.mcmsgdef)
-    }
+repositories {
+    mavenCentral()
+    maven("https://repo.extendedclip.com/releases/")
+    maven("https://oss.sonatype.org/content/repositories/snapshots")
 }
 
-bundler {
-    copyToRootBuildDirectory("TimedPerms-${project.version}")
-    replacePluginVersionForBukkit(project.version)
+paperPlugin {
+    paper(libs.paper.api)
+    jarName = "TimedPerms-${project.version}"
+}
+
+dependencies {
+    compileOnly(libs.placeholderapi)
+    compileOnly(libs.luckperms.api)
+
+    compileOnly(libs.configurate.yaml)
+    implementation(libs.mcmsgdef)
 }
 
 tasks.shadowJar {
