@@ -1,12 +1,13 @@
 package net.okocraft.timedperms.config;
 
+import org.spongepowered.configurate.objectmapping.ConfigSerializable;
+import org.spongepowered.configurate.objectmapping.meta.PostProcess;
+import org.spongepowered.configurate.yaml.YamlConfigurationLoader;
+
 import java.io.IOException;
 import java.nio.file.Files;
 import java.nio.file.Path;
 import java.util.List;
-import org.spongepowered.configurate.objectmapping.ConfigSerializable;
-import org.spongepowered.configurate.objectmapping.meta.PostProcess;
-import org.spongepowered.configurate.yaml.YamlConfigurationLoader;
 
 @ConfigSerializable
 public final class TimedPermsConfig {

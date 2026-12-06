@@ -3,11 +3,12 @@ package net.okocraft.timedperms.language;
 import dev.siroshun.mcmsgdef.DefaultMessageDefiner;
 import dev.siroshun.mcmsgdef.MessageKey;
 import dev.siroshun.mcmsgdef.Placeholder;
-import java.util.Map;
 import net.kyori.adventure.text.minimessage.translation.Argument;
 import org.jetbrains.annotations.Contract;
 import org.jetbrains.annotations.NotNull;
 import org.jetbrains.annotations.UnmodifiableView;
+
+import java.util.Map;
 
 public final class Messages {
 

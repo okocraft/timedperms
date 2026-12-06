@@ -1,9 +1,5 @@
 package net.okocraft.timedperms.placeholderapi;
 
-import java.time.Duration;
-import java.time.temporal.ChronoUnit;
-import java.util.Locale;
-import java.util.UUID;
 import me.clip.placeholderapi.expansion.PlaceholderExpansion;
 import net.luckperms.api.node.types.PermissionNode;
 import net.okocraft.timedperms.Main;
@@ -13,6 +9,11 @@ import org.bukkit.OfflinePlayer;
 import org.bukkit.entity.Player;
 import org.jetbrains.annotations.NotNull;
 import org.jetbrains.annotations.Nullable;
+
+import java.time.Duration;
+import java.time.temporal.ChronoUnit;
+import java.util.Locale;
+import java.util.UUID;
 
 public class Placeholder extends PlaceholderExpansion {
 

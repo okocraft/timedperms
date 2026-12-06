@@ -1,9 +1,5 @@
 package net.okocraft.timedperms;
 
-import java.io.IOException;
-import java.util.Objects;
-import java.util.concurrent.TimeUnit;
-import java.util.logging.Level;
 import net.okocraft.timedperms.command.TimedPermsCommand;
 import net.okocraft.timedperms.config.TimedPermsConfig;
 import net.okocraft.timedperms.language.TranslationManager;
@@ -16,6 +12,11 @@ import org.bukkit.entity.Player;
 import org.bukkit.event.HandlerList;
 import org.bukkit.event.Listener;
 import org.bukkit.plugin.java.JavaPlugin;
+
+import java.io.IOException;
+import java.util.Objects;
+import java.util.concurrent.TimeUnit;
+import java.util.logging.Level;
 
 public class Main extends JavaPlugin implements Listener {
 

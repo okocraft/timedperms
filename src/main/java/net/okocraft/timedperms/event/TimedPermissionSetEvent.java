@@ -1,9 +1,10 @@
 package net.okocraft.timedperms.event;
 
-import java.util.UUID;
 import net.luckperms.api.node.types.PermissionNode;
 import org.bukkit.event.HandlerList;
 import org.jetbrains.annotations.NotNull;
+
+import java.util.UUID;
 
 public class TimedPermissionSetEvent extends TimedPermissionModifyEvent {
 
