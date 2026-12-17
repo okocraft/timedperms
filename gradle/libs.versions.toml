@@ -1,6 +1,6 @@
 [versions]
 # libraries
-paper = "26.3.build.273-stable"
+paper = "26.3.build.277-stable"
 placeholderapi = "2.12.3"
 luckperms = "5.5"
 configurate = "4.2.0"
