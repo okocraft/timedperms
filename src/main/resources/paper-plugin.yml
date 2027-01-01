@@ -1,6 +1,7 @@
 name: TimedPerms
 version: '${projectVersion}'
 main: net.okocraft.timedperms.Main
+loader: net.okocraft.timedperms.TimedPermsLoader
 authors: [ "LazyGon" ]
 api-version: '1.21.6'
 folia-supported: true
