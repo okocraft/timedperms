@@ -1,8 +1,8 @@
 package net.okocraft.timedperms.config;
 
+import org.geysermc.configurate.yaml.YamlConfigurationLoader;
 import org.spongepowered.configurate.objectmapping.ConfigSerializable;
 import org.spongepowered.configurate.objectmapping.meta.PostProcess;
-import org.spongepowered.configurate.yaml.YamlConfigurationLoader;
 
 import java.io.IOException;
 import java.nio.file.Files;
