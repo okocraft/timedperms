@@ -1,0 +1,19 @@
+name: TimedPerms
+version: '${projectVersion}'
+main: net.okocraft.timedperms.Main
+authors: [ "LazyGon" ]
+api-version: '1.21.6'
+folia-supported: true
+
+dependencies:
+  server:
+    LuckPerms:
+      load: BEFORE
+      required: true
+    PlaceholderAPI:
+      load: BEFORE
+      required: false
+
+permissions:
+  timedperms.use:
+    default: op

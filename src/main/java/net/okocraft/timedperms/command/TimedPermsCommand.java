@@ -1,5 +1,7 @@
 package net.okocraft.timedperms.command;
 
+import io.papermc.paper.command.brigadier.BasicCommand;
+import io.papermc.paper.command.brigadier.CommandSourceStack;
 import net.luckperms.api.context.ContextSet;
 import net.luckperms.api.node.types.PermissionNode;
 import net.okocraft.timedperms.Main;
@@ -7,15 +9,12 @@ import net.okocraft.timedperms.language.Messages;
 import net.okocraft.timedperms.model.LocalPlayer;
 import net.okocraft.timedperms.model.LocalPlayerFactory;
 import org.bukkit.OfflinePlayer;
-import org.bukkit.command.Command;
-import org.bukkit.command.CommandExecutor;
 import org.bukkit.command.CommandSender;
-import org.bukkit.command.TabExecutor;
 import org.jetbrains.annotations.NotNull;
-import org.jetbrains.annotations.Nullable;
 
 import java.util.ArrayList;
 import java.util.Arrays;
+import java.util.Collection;
 import java.util.Collections;
 import java.util.List;
 import java.util.Locale;
@@ -25,7 +24,7 @@ import java.util.Set;
 import java.util.UUID;
 import java.util.stream.Collectors;
 
-public class TimedPermsCommand implements CommandExecutor, TabExecutor {
+public class TimedPermsCommand implements BasicCommand {
 
     private final Main plugin;
 
@@ -41,16 +40,16 @@ public class TimedPermsCommand implements CommandExecutor, TabExecutor {
     }
 
     @Override
-    public boolean onCommand(@NotNull CommandSender sender, @NotNull Command command, @NotNull String label,
-                             @NotNull String[] args) {
+    public void execute(@NotNull CommandSourceStack source, @NotNull String[] args) {
+        CommandSender sender = source.getSender();
         if (!sender.hasPermission("timedperms.use")) {
             sender.sendMessage(Messages.NO_PERMISSION);
-            return true;
+            return;
         }
 
         if (args.length <= 2) {
             sender.sendMessage(Messages.NOT_ENOUGH_ARGUMENT);
-            return true;
+            return;
         }
 
         OfflinePlayer offlinePlayer;
@@ -62,7 +61,7 @@ public class TimedPermsCommand implements CommandExecutor, TabExecutor {
 
         if (!offlinePlayer.hasPlayedBefore() || offlinePlayer.getName() == null) {
             sender.sendMessage(Messages.PLAYER_NOT_FOUND);
-            return true;
+            return;
         }
         LocalPlayer player = LocalPlayerFactory.get(offlinePlayer.getUniqueId());
 
@@ -75,7 +74,7 @@ public class TimedPermsCommand implements CommandExecutor, TabExecutor {
                 String[] argPart = arg.split("=", -1);
                 if (argPart.length != 2) {
                     sender.sendMessage(Messages.CANNOT_PARSE_PERMISSION_CONTEXT);
-                    return true;
+                    return;
                 }
                 nodeBuilder.withContext(argPart[0], argPart[1]);
             } else {
@@ -90,7 +89,7 @@ public class TimedPermsCommand implements CommandExecutor, TabExecutor {
             sender.sendMessage(Messages.SHOW.apply(
                     offlinePlayer.getName(), toString(node), player.getSeconds(node)
             ));
-            return true;
+            return;
         }
 
         int secondDelta;
@@ -100,11 +99,11 @@ public class TimedPermsCommand implements CommandExecutor, TabExecutor {
             secondDelta = player.getSeconds(node);
         } else {
             sender.sendMessage(Messages.INVALID_NUMBER);
-            return true;
+            return;
         }
         if (secondDelta <= 0) {
             sender.sendMessage(Messages.INVALID_NUMBER);
-            return true;
+            return;
         }
 
         if (subCommand.equalsIgnoreCase("remove")) {
@@ -125,12 +124,12 @@ public class TimedPermsCommand implements CommandExecutor, TabExecutor {
         } else {
             sender.sendMessage(Messages.UNKNOWN_SUBCOMMAND.apply(subCommand));
         }
-        return true;
+        return;
     }
 
     @Override
-    public @Nullable List<String> onTabComplete(@NotNull CommandSender sender, @NotNull Command command,
-                                                @NotNull String label, @NotNull String[] args) {
+    public @NotNull Collection<String> suggest(@NotNull CommandSourceStack source, @NotNull String[] args) {
+        CommandSender sender = source.getSender();
         if (!sender.hasPermission("timedperms.use")) {
             return new ArrayList<>();
         }

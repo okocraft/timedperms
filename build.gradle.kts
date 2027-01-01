@@ -14,6 +14,7 @@ repositories {
 
 paperPlugin {
     paper(libs.paper.api)
+    paperDescriptor()
     jarName = "TimedPerms-${project.version}"
 }
 

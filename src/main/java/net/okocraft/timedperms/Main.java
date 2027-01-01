@@ -1,5 +1,6 @@
 package net.okocraft.timedperms;
 
+import io.papermc.paper.plugin.lifecycle.event.types.LifecycleEvents;
 import net.okocraft.timedperms.command.TimedPermsCommand;
 import net.okocraft.timedperms.config.TimedPermsConfig;
 import net.okocraft.timedperms.language.TranslationManager;
@@ -7,13 +8,13 @@ import net.okocraft.timedperms.listener.PlayerListener;
 import net.okocraft.timedperms.model.LocalPlayerFactory;
 import net.okocraft.timedperms.placeholderapi.PlaceholderHook;
 import net.okocraft.timedperms.scheduler.Scheduler;
-import org.bukkit.command.PluginCommand;
 import org.bukkit.entity.Player;
 import org.bukkit.event.HandlerList;
 import org.bukkit.event.Listener;
 import org.bukkit.plugin.java.JavaPlugin;
 
 import java.io.IOException;
+import java.util.List;
 import java.util.Objects;
 import java.util.concurrent.TimeUnit;
 import java.util.logging.Level;
@@ -56,9 +57,12 @@ public class Main extends JavaPlugin implements Listener {
         getServer().getPluginManager().registerEvents(playerListener, this);
         playerListener.subscribeLuckPermsEvents();
 
-        PluginCommand command = Objects.requireNonNull(getCommand("timedperms"));
-        command.setExecutor(commandHandler);
-        command.setTabCompleter(commandHandler);
+        getLifecycleManager().registerEventHandler(LifecycleEvents.COMMANDS, event -> event.registrar().register(
+                "timedperms",
+                "Command to set temporary permissions only which time passes a player is in game.",
+                List.of("tperms", "tperm"),
+                commandHandler
+        ));
 
         scheduler.scheduleRepeatingTask(() -> {
             try {
